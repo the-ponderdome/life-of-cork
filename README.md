@@ -9,6 +9,11 @@ Needs Java 11 or newer (JDK).
 - Windows: double-click `run.bat`
 - Manual: `javac -d out src/*.java && java -cp out LifeOfCork`
 
+## Play in a browser
+Run `./play-web.sh`. It opens http://localhost:8765. The first load takes about 30 seconds, because the browser downloads a Java runtime ([CheerpJ](https://cheerpj.com), free for personal use). Needs `python3` and internet.
+
+After you change the code, run `./build-web.sh` to rebuild `web/life-of-cork.jar` (needs a JDK 17 or newer).
+
 ## Controls
 | Key | Action |
 |---|---|

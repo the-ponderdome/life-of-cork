@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Life of Cork</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #101418; color: #cfd8e3; font: 16px system-ui, sans-serif; }
+  body { display: flex; align-items: center; justify-content: center; }
+  #msg { position: fixed; top: 12px; left: 0; right: 0; text-align: center; }
+</style>
+<script src="https://cjrtnc.leaningtech.com/4.2/loader.js"></script>
+</head>
+<body>
+<div id="msg">Loading Life of Cork… (first load takes a few seconds)</div>
+<script>
+(async () => {
+  await cheerpjInit({ version: 17 });
+  cheerpjCreateDisplay(-1, -1, document.body);
+  document.getElementById("msg").remove();
+  try {
+    const code = await cheerpjRunMain("LifeOfCork", "/app/life-of-cork.jar");
+    console.log("exit", code);
+  } catch (e) {
+    document.body.insertAdjacentText("afterbegin", "Error: " + e);
+  }
+})();
+</script>
+</body>
+</html>
