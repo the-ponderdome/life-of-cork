@@ -8,10 +8,13 @@
   html, body { margin: 0; height: 100%; background: #101418; color: #cfd8e3; font: 16px system-ui, sans-serif; }
   body { display: flex; align-items: center; justify-content: center; }
   #msg { position: fixed; top: 12px; left: 0; right: 0; text-align: center; }
+  #credit { position: fixed; bottom: 6px; right: 10px; font-size: 12px; opacity: .6; }
+  #credit a { color: inherit; }
 </style>
 <script src="https://cjrtnc.leaningtech.com/4.2/loader.js"></script>
 </head>
 <body>
+<div id="credit">Built with <a href="https://cheerpj.com" target="_blank" rel="noopener">CheerpJ</a></div>
 <div id="msg">Loading Life of Cork… (first load takes a few seconds)</div>
 <script>
 (async () => {
@@ -19,7 +22,10 @@
   cheerpjCreateDisplay(-1, -1, document.body);
   document.getElementById("msg").remove();
   try {
-    const code = await cheerpjRunMain("LifeOfCork", "/app/life-of-cork.jar");
+    // CheerpJ sees the web server under /app/. Find the jar next to this page, so the game
+    // also runs from a sub-folder, such as a games website.
+    const folder = decodeURIComponent(location.pathname.replace(/[^/]*$/, ""));
+    const code = await cheerpjRunMain("LifeOfCork", "/app" + folder + "life-of-cork.jar");
     console.log("exit", code);
   } catch (e) {
     document.body.insertAdjacentText("afterbegin", "Error: " + e);
